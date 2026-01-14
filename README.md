@@ -1,4 +1,4 @@
-# Calculator
+# Project Calculator
 
 A simple calculator built using HTML, CSS, and JavaScript.  
 Includes animated button presses, unique color themes, and a clean modern UI.
