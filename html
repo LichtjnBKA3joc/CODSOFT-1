@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Styled Calculator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        background: #ffffff;   /* White background */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .calc-container {
+        width: 300px;
+        background: #4e342e; /* Dark brown */
+        padding: 22px;
+        border-radius: 18px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.25);
+    }
+
+    .display {
+        height: 65px;
+        background: #1b1b1b;
+        color: #f1f1f1;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 28px;
+        text-align: right;
+        overflow: hidden;
+        letter-spacing: 2px;
+    }
+
+    .btn-grid {
+        margin-top: 15px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        padding: 16px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        color: white;
+        transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+    }
+
+    button:active {
+        transform: scale(0.90);
+        box-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .num {
+        font-family: 'Orbitron', monospace;
+    }
+
+    .n7, .n8, .n9 { background: #e91e63; }
+    .n4, .n5, .n6 { background: #ff9800; }
+    .n1, .n2, .n3 { background: #009688; }
+    .n0 { background: #673ab7; }
+    .ndot { background: #546e7a; }
+
+    .operator {
+        background: #42a5f5;
+    }
+
+    .equal {
+        background: #22c55e;
+        grid-column: span 2;
+    }
+
+    .clear {
+        background: #d32f2f;
+    }
+
+    button:hover {
+        filter: brightness(1.15);
+    }
+</style>
+</head>
+<body>
+
+<div class="calc-container">
+    <div id="screen" class="display">0</div>
+
+    <div class="btn-grid">
+        <button class="clear">C</button>
+        <button class="operator">/</button>
+        <button class="operator">*</button>
+        <button class="operator">-</button>
+
+        <button class="num n7">7</button>
+        <button class="num n8">8</button>
+        <button class="num n9">9</button>
+        <button class="operator">+</button>
+
+        <button class="num n4">4</button>
+        <button class="num n5">5</button>
+        <button class="num n6">6</button>
+
+        <button class="num n1">1</button>
+        <button class="num n2">2</button>
+        <button class="num n3">3</button>
+
+        <button class="num n0">0</button>
+        <button class="num ndot">.</button>
+        <button class="equal">=</button>
+    </div>
+</div>
+
+<script>
+    const screen = document.getElementById("screen");
+    let expression = "";
+
+    document.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const value = btn.textContent;
+
+            if (value === "C") {
+                expression = "";
+                screen.textContent = "0";
+            } else if (value === "=") {
+                try {
+                    const result = eval(expression);
+                    screen.textContent = result;
+                    expression = result + "";
+                } catch {
+                    screen.textContent = "Error";
+                    expression = "";
+                }
+            } else {
+                if (screen.textContent === "0" && !isNaN(value)) {
+                    screen.textContent = value;
+                } else {
+                    screen.textContent += value;
+                }
+                expression += value;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
